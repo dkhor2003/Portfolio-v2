@@ -65,6 +65,10 @@ const defined: Array<[slug: string, name: string, category: SkillCategory, level
   ['postgresql', 'PostgreSQL', 'Database', 85],
   ['redis', 'Redis', 'Database', 90],
   ['go', 'Go', 'Language', 80],
+  ['kubernetes', 'Kubernetes', 'Developer tool', 50],
+  ['grafana', 'Grafana', 'Cloud', 50],
+  ['prometheus', 'Prometheus', 'Cloud', 60],
+  ['sqlite', 'SQLite', 'Database', 60],
 ]
 
 const listed = new Set(defined.map(([slug]) => slug))
