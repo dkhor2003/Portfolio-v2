@@ -31,6 +31,11 @@ export interface Project {
   stack: string[]
   /** Repository URL. Omit and the icon is left off. */
   github?: string
+  /**
+   * Still being built. The card projects a holographic placeholder instead of a
+   * screenshot, and the repository button is shown but disabled.
+   */
+  wip?: boolean
 }
 
 /**
@@ -83,6 +88,13 @@ export const projects: Project[] = [
     image: 'portfolio_v2.webp',
     stack: ['typescript', 'react', 'tailwind-css', 'three', 'vite'],
     github: 'https://github.com/dkhor2003/Portfolio-v2',
+  },
+  {
+    title: 'TokenSight',
+    description:
+      'A local-only CLI that tracks token usage and estimated cost across AI coding assistants, turning raw session logs into a live Grafana dashboard with daily and weekly budget alerts.',
+    stack: ['go', 'sqlite', 'prometheus', 'grafana', 'docker'],
+    wip: true,
   },
 ]
 

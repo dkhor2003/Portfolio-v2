@@ -221,7 +221,7 @@ export default function Home() {
             <div className="font-mono text-xs text-accent uppercase tracking-widest mb-3.5">Skills</div>
             {/* Same steps as the projects heading, so the two section titles
                 grow and shrink together rather than one shouting on a phone. */}
-            <h2 className="font-display font-semibold text-lg lg:text-3xl">Tools I have experienced with</h2>
+            <h2 className="font-display font-semibold text-lg lg:text-3xl">My Stack</h2>
           </Reveal>
         </div>
         <SkillCarousel />

@@ -91,6 +91,12 @@ export default {
           '80%': { transform: 'skewX(-0.9deg)' },
         },
         holoScan: { from: { transform: 'translateY(-100%)' }, to: { transform: 'translateY(420%)' } },
+        // Indeterminate build bar on a work-in-progress card: a lit segment
+        // running the width of its track and back.
+        wipSweep: {
+          '0%,100%': { transform: 'translateX(-10%)' },
+          '50%': { transform: 'translateX(310%)' },
+        },
       },
       animation: {
         fillCup: 'fillCup 1.6s ease-out forwards',
@@ -100,6 +106,7 @@ export default {
         blink: 'blink 1.06s steps(1, end) infinite',
         floaty: 'floaty 6s ease-in-out infinite',
         holoScan: 'holoScan 4.5s linear infinite',
+        wipSweep: 'wipSweep 2.6s ease-in-out infinite',
         // steps(1) so the layers snap between states instead of sliding.
         glitchA: 'glitchA 0.4s steps(1, end) infinite',
         glitchB: 'glitchB 0.32s steps(1, end) infinite',

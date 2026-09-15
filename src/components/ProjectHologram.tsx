@@ -8,6 +8,7 @@ import { drawWireframe } from '@/lib/globe-render'
 import { contactGlobe } from '@/lib/globe-stage'
 import { palette, rgba } from '@/lib/palette'
 import HoloFrame from './HoloFrame'
+import WipShot from './WipShot'
 import { projects, projectImage, type Project } from '../data/projects'
 import { skillBySlug } from '../data/skills'
 import { GitHubIcon } from './SocialIcons'
@@ -84,8 +85,15 @@ export default function ProjectHologram() {
   const [detail, setDetail] = useState<{ from: DOMRect; ratio: number } | null>(null)
   const reduce = useReducedMotion()
 
-  const openDetail = useCallback((img: HTMLImageElement) => {
-    setDetail({ from: img.getBoundingClientRect(), ratio: img.naturalWidth / img.naturalHeight })
+  const openDetail = useCallback((el: HTMLElement) => {
+    const from = el.getBoundingClientRect()
+    // A work-in-progress card has no picture to read a natural size off, so its
+    // own box gives the ratio.
+    const ratio =
+      el instanceof HTMLImageElement && el.naturalWidth
+        ? el.naturalWidth / el.naturalHeight
+        : from.width / from.height
+    setDetail({ from, ratio })
   }, [])
 
   useEffect(() => {
@@ -183,11 +191,16 @@ export default function ProjectHologram() {
      * the picture, so the image gets the whole of the room available.
      */
     const fitPanel = () => {
-      const shot = panel.querySelector<HTMLImageElement>('[data-shot]')
+      const shot = panel.querySelector<HTMLElement>('[data-shot]')
       const frame = panel.querySelector<HTMLElement>('[data-frame]')
-      if (!shot || !frame || !shot.naturalWidth) return
+      if (!shot || !frame) return
 
-      const ratio = shot.naturalWidth / shot.naturalHeight
+      // The placeholder on a work-in-progress card states its own proportions.
+      const ratio =
+        shot instanceof HTMLImageElement
+          ? shot.naturalWidth / shot.naturalHeight
+          : Number(shot.dataset.ratio)
+      if (!ratio) return
 
       panel.style.width = ''
       frame.style.width = ''
@@ -607,7 +620,7 @@ export default function ProjectHologram() {
                   </span>
                 ))}
               </div>
-              {p.github && (
+              {p.github ? (
                 <a
                   href={p.github}
                   target="_blank"
@@ -616,6 +629,15 @@ export default function ProjectHologram() {
                 >
                   <GitHubIcon className="h-4 w-4" /> Repository
                 </a>
+              ) : (
+                p.wip && (
+                  <span
+                    aria-disabled
+                    className="mt-4 inline-flex cursor-not-allowed items-center gap-2 text-sm text-dim"
+                  >
+                    <GitHubIcon className="h-4 w-4" /> Repository — coming soon
+                  </span>
+                )
               )}
             </div>
           ))}
@@ -700,10 +722,10 @@ function HoloPanel({
 }: {
   index: number
   project: Project
-  onOpen: (img: HTMLImageElement) => void
+  onOpen: (el: HTMLElement) => void
 }) {
   const shot = projectImage(project.image)
-  const imgRef = useRef<HTMLImageElement>(null)
+  const shotRef = useRef<HTMLElement>(null)
 
   return (
     <div data-frame className="shrink-0">
@@ -714,7 +736,7 @@ function HoloPanel({
             <>
               <img
                 data-shot
-                ref={imgRef}
+                ref={shotRef as React.RefObject<HTMLImageElement>}
                 src={shot}
                 alt={project.title}
                 loading="lazy"
@@ -736,6 +758,8 @@ function HoloPanel({
                 }}
               />
             </>
+          ) : project.wip ? (
+            <WipShot ref={shotRef as React.RefObject<HTMLDivElement>} />
           ) : (
             <div className="grid h-40 w-full place-items-center font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
               No screenshot yet
@@ -747,7 +771,7 @@ function HoloPanel({
             the stage's pointer-events-none; the loop gates it on legibility. */}
         <button
           type="button"
-          onClick={() => imgRef.current && onOpen(imgRef.current)}
+          onClick={() => shotRef.current && onOpen(shotRef.current)}
           aria-label={`Open ${project.title}`}
           data-face
           className="hoverable group absolute inset-0 flex flex-col justify-between text-left"
@@ -841,15 +865,27 @@ function ProjectDetail({
     >
       <div className="absolute inset-0 bg-ink/[0.97] backdrop-blur-2xl" onClick={onClose} />
 
-      <motion.img
-        src={shot}
-        alt={project.title}
-        className="fixed rounded-[4px] border border-accent/45 object-contain shadow-[0_0_80px_-18px_rgb(var(--accent)/0.5)] dark:border-cyan-300/35"
-        initial={rest}
-        animate={target}
-        exit={rest}
-        transition={{ type: 'spring', stiffness: 210, damping: 28 }}
-      />
+      {shot ? (
+        <motion.img
+          src={shot}
+          alt={project.title}
+          className="fixed rounded-[4px] border border-accent/45 object-contain shadow-[0_0_80px_-18px_rgb(var(--accent)/0.5)] dark:border-cyan-300/35"
+          initial={rest}
+          animate={target}
+          exit={rest}
+          transition={{ type: 'spring', stiffness: 210, damping: 28 }}
+        />
+      ) : (
+        <motion.div
+          className="fixed overflow-hidden rounded-[4px] border border-accent/45 shadow-[0_0_80px_-18px_rgb(var(--accent)/0.5)] dark:border-cyan-300/35"
+          initial={rest}
+          animate={target}
+          exit={rest}
+          transition={{ type: 'spring', stiffness: 210, damping: 28 }}
+        >
+          <WipShot className="!h-full" />
+        </motion.div>
+      )}
 
       <motion.div
         className="absolute bottom-0 right-0 top-0 flex w-full flex-col justify-center overflow-y-auto px-6 pb-10 pt-[52vh] sm:px-10 md:w-[48vw] md:pt-10"
@@ -887,7 +923,7 @@ function ProjectDetail({
           })}
         </div>
 
-        {project.github && (
+        {project.github ? (
           <a
             href={project.github}
             target="_blank"
@@ -896,6 +932,17 @@ function ProjectDetail({
           >
             <GitHubIcon className="h-4 w-4" /> View repository
           </a>
+        ) : (
+          project.wip && (
+            <button
+              type="button"
+              disabled
+              title="Not published yet — this one is still being built"
+              className="mt-7 inline-flex w-fit cursor-not-allowed items-center gap-2.5 rounded-full border border-fg/15 px-5 py-2.5 font-mono text-[11px] uppercase tracking-[0.16em] text-dim opacity-60"
+            >
+              <GitHubIcon className="h-4 w-4" /> View repository
+            </button>
+          )
         )}
       </motion.div>
 
