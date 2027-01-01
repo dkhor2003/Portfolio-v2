@@ -24,7 +24,7 @@ export default function Hero() {
       <div className="z-10 mx-auto mt-auto w-full max-w-[86rem] pt-6 wide:absolute wide:inset-x-8 wide:bottom-6 lg:bottom-10 wide:w-auto wide:pt-0">
         <p className="font-display text-4xl font-semibold leading-none md:text-5xl wide:max-lg:text-3xl">Software Developer</p>
         <p className="mt-3 max-w-[24rem] leading-relaxed text-muted wide:max-lg:mt-2 wide:max-lg:max-w-[20rem] wide:max-lg:text-sm">
-          Working across full stack, cloud, and edge devices. At Musco Lighting, and happy to talk.
+          Working across full stack, cloud, and edge devices. Happy to connect.
         </p>
         <div className="mt-5 flex flex-wrap gap-3">
           <a href="#projects" className="btn-primary">See my work</a>

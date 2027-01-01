@@ -60,7 +60,7 @@ export const journeyDetails: Record<string, ComponentType> = {
   penang: () => (
     <>
       <h3>Growing up in Penang</h3>
-      <p>Having lived there for 16 years, I can say I am deeply connected to its culture, community, and most importantly, the <b>FOOD</b>. I tell everyone to visit if they get the chance.</p>
+      <p>Having lived there for 16 years, I can say I am deeply connected to its culture, community, and most importantly, the <b>FOOD</b>. I encourage everyone to visit if they get the chance.</p>
 
       <h4>The food I miss</h4>
       <div className="grid gap-5 sm:grid-cols-2">

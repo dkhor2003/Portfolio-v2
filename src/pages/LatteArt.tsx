@@ -32,9 +32,9 @@ export default function LatteArt() {
   return (
     <>
       <div className="mx-auto max-w-5xl px-4 pb-20 pt-14 sm:px-8">
-        <h1 className="section-title">Latte art</h1>
+        <h1 className="section-title">My Latte Art Gallery</h1>
         <p className="mt-4 max-w-prose leading-relaxed text-muted">
-          I started pouring at home in January 2026, learning from videos. Tips and criticism are welcome.
+          I started learning to pour at home in January 2026. Tips and criticism are welcome.
         </p>
 
         <ul className="mt-10 grid auto-rows-[60px] grid-cols-2 gap-3 [grid-auto-flow:dense] sm:grid-cols-3 md:grid-cols-4">

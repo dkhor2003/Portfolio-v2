@@ -25,7 +25,7 @@ export const journey: Stop[] = [
     code: 'ICT',
     place: 'Wichita, Kansas',
     years: '2003 – 2005',
-    text: 'I was born here.',
+    text: 'print("Hello World")',
     photo: { file: 'baby.webp', alt: 'Me as a baby.' },
   },
   {
@@ -33,7 +33,7 @@ export const journey: Stop[] = [
     code: 'PEN',
     place: 'Penang, Malaysia',
     years: '2005 – 2021',
-    text: 'We moved to Malaysia when I was 2, and I lived there for 16 years. In 2020 I started at Iowa State from here, remotely.',
+    text: 'Moved to Malaysia when I was 2, and I lived there for 16 years. In 2020, I began pursuing my education at Iowa State University, remotely.',
     photo: { file: 'penang.webp', alt: 'Penang at dusk, with the Komtar tower lit red.' },
     detail: 'penang',
   },
