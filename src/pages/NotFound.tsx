@@ -1,8 +1,11 @@
 import { Link, useLocation } from 'react-router-dom'
 import { dragHandlers } from '../globe/drag'
+import { useTitle } from '../useTitle'
 
 export default function NotFound() {
   const { pathname } = useLocation()
+  useTitle('Page not found | Dylan Khor')
+
   return (
     <section data-stage className="relative flex min-h-[calc(100svh-3.5rem)] items-end px-4 pb-10 sm:px-8">
       <div

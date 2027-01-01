@@ -2,6 +2,7 @@ import { useRef, useState, type KeyboardEvent } from 'react'
 import { ArrowLeft, ArrowRight, X } from 'lucide-react'
 import Footer from '../components/Footer'
 import { pours } from '../data/latte'
+import { useTitle } from '../useTitle'
 
 /** Cycled. Each run fills whole rows at two, three and four columns, so the mosaic has no holes. */
 const SPANS = [
@@ -16,6 +17,7 @@ const SPANS = [
 const control = 'grid h-11 w-11 place-items-center rounded-md border border-line bg-card transition-colors hover:border-accent hover:text-accent'
 
 export default function LatteArt() {
+  useTitle('Latte art | Dylan Khor')
   const viewer = useRef<HTMLDialogElement>(null)
   const [at, setAt] = useState(0)
 
