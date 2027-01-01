@@ -12,15 +12,12 @@ import Home from './pages/Home';
 import LatteArt from './pages/LatteArt';
 import NotFound from './pages/NotFound';
 
-/** How long the curtain stays up, at minimum. Boot waits for the globe too. */
-const BOOT_MS = 1500;
-const ROUTE_MS = 850;
 const FADE_MS = 520;
 /**
  * Longest the photos may hold the curtain. Past this the page goes up anyway —
  * a slow connection should still get in, even if a picture or two lands late.
  */
-const IMAGE_MS = 6000;
+const IMAGE_MS = 2500;
 
 /**
  * Drives the loading curtain: on boot it waits for the globe's land data (and
@@ -47,7 +44,6 @@ function useRouteCurtain() {
 
     let cancelled = false;
     const waits: Promise<unknown>[] = [
-      new Promise((r) => setTimeout(r, boot ? BOOT_MS : ROUTE_MS)),
       preloadImages(routeImages(pathname), IMAGE_MS),
     ];
     if (boot) {

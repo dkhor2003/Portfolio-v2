@@ -1,7 +1,7 @@
 import * as d3 from "d3"
 
-const LAND_URL =
-  "https://raw.githubusercontent.com/martynafford/natural-earth-geojson/refs/heads/master/110m/physical/ne_110m_land.json"
+// Natural Earth 110m land, public domain. Bundled so the site never waits on a third party.
+import LAND_URL from "../assets/land.json?url"
 
 const DEG = Math.PI / 180
 /** Angular spacing of the halftone dots, in degrees. */

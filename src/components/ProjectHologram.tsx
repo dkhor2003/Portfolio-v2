@@ -207,12 +207,13 @@ export default function ProjectHologram() {
       shot.style.height = ''
       const cssWidth = panel.offsetWidth
 
-      const hud = section.querySelector('[data-hud]')?.getBoundingClientRect()
+      // Offsets, not a viewport rect: this also runs while the stage is still below the fold.
+      const hud = section.querySelector<HTMLElement>('[data-hud]')
       const floor = vh * apex - vh * 0.08
       // The heading sits far left, so a card that clears it sideways gets the
       // full height; only one wide enough to reach it is pushed below it.
       const ceilingFor = (width: number) =>
-        !hud || cx - width / 2 > hud.right + 16 ? 96 : hud.bottom + 24
+        !hud || cx - width / 2 > hud.offsetLeft + hud.offsetWidth + 16 ? 96 : hud.offsetTop + hud.offsetHeight + 24
 
       let height = Math.max(90, Math.min(cssWidth / ratio, floor - ceilingFor(cssWidth)))
       // The card ends up narrower than the width the ceiling was judged against,

@@ -8,8 +8,6 @@ export default {
         // Portfolio palette. Backed by the CSS variables in src/index.css so a
         // `.dark` class on <html> swaps the whole site; the channel-only syntax
         // keeps Tailwind's opacity modifiers (`bg-ink/70`) working.
-        // Do not remap these to the shadcn vars — `card`, `muted` and `accent`
-        // are used throughout src/pages/Home.tsx.
         ink: 'rgb(var(--ink) / <alpha-value>)',
         card: 'rgb(var(--card) / <alpha-value>)',
         // Primary text. Replaces the literal `white` these components used to
@@ -20,30 +18,6 @@ export default {
         dim: 'rgb(var(--dim) / <alpha-value>)',
         accent: 'rgb(var(--accent) / <alpha-value>)',
         latte: 'rgb(var(--latte) / <alpha-value>)',
-
-        // shadcn/ui tokens, driven by the CSS variables in src/index.css.
-        background: 'var(--background)',
-        foreground: 'var(--foreground)',
-        'card-foreground': 'var(--card-foreground)',
-        popover: 'var(--popover)',
-        'popover-foreground': 'var(--popover-foreground)',
-        primary: {
-          DEFAULT: 'var(--primary)',
-          foreground: 'var(--primary-foreground)',
-        },
-        secondary: {
-          DEFAULT: 'var(--secondary)',
-          foreground: 'var(--secondary-foreground)',
-        },
-        'muted-foreground': 'var(--muted-foreground)',
-        'accent-foreground': 'var(--accent-foreground)',
-        destructive: {
-          DEFAULT: 'var(--destructive)',
-          foreground: 'var(--destructive-foreground)',
-        },
-        border: 'var(--border)',
-        input: 'var(--input)',
-        ring: 'var(--ring)',
       },
       fontFamily: {
         display: ['"Space Grotesk"', 'sans-serif'],

@@ -31,48 +31,6 @@ export function Reveal({
   );
 }
 
-/** Staggers direct children of a Reveal-like container into view. */
-export function RevealGroup({
-  children,
-  stagger = 0.08,
-  className,
-}: {
-  children: ReactNode;
-  stagger?: number;
-  className?: string;
-}) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
-  return (
-    <motion.div
-      className={className}
-      initial="hidden"
-      whileInView="shown"
-      viewport={{ once: true, margin: '-70px' }}
-      variants={{ shown: { transition: { staggerChildren: stagger } } }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
-/** A single item inside a RevealGroup. */
-export function RevealItem({ children, className }: { children: ReactNode; className?: string }) {
-  const reduce = useReducedMotion();
-  if (reduce) return <div className={className}>{children}</div>;
-
-  return (
-    <motion.div
-      className={className}
-      variants={{ hidden: { opacity: 0, y: 24 }, shown: { opacity: 1, y: 0 } }}
-      transition={{ duration: 0.65, ease: EASE }}
-    >
-      {children}
-    </motion.div>
-  );
-}
-
 /**
  * Fades in on mount rather than on scroll. Use for anything above the fold —
  * `whileInView` with a negative viewport margin will not fire for elements
