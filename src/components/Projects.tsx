@@ -48,7 +48,7 @@ export default function Projects() {
         <div className="mx-auto flex h-full max-w-[90rem] flex-col px-4 pt-5 sm:px-8 lg:pt-8">
           <div className="flex flex-wrap items-end justify-between gap-x-10 gap-y-1">
             <h2 className="section-title max-lg:text-4xl">Things I've built</h2>
-            <div role="group" aria-label="Choose a project" className="flex text-xs max-sm:w-full max-sm:justify-between sm:gap-6 sm:text-sm">
+            <div role="group" aria-label="Choose a project" className="flex gap-2 text-xs max-sm:w-full max-sm:justify-between sm:gap-6 sm:text-sm">
               {projects.map(({ name }, i) => (
                 <button
                   key={name}

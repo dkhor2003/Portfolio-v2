@@ -33,20 +33,21 @@ export const projects: Project[] = [
     github: 'https://github.com/dkhor2003/tokensight',
   },
   {
+    name: 'Linux panel',
+    title: 'Linux Command Center',
+    description:
+      'A web control panel for my own Ubuntu machine: live CPU, memory, network and disk usage, processes, and buttons to restart services. It only answers requests from that machine, and sudo separately limits which services it can touch.',
+    image: 'linux_command_center.webp',
+    stack: ['TypeScript', 'Vue', 'Node.js', 'Linux'],
+    github: 'https://github.com/dkhor2003/linux-command-center',
+  },
+  {
     name: '3D Modeler',
     title: '3D Modeler',
     description: 'A lightweight interface for modeling objects and landscapes, with OBJ export for Blender and SolidWorks.',
     image: '3d_modeler.webp',
     stack: ['C++', 'Vulkan'],
     github: 'https://github.com/dkhor2003/3D_Modeler',
-  },
-  {
-    name: 'Deblurring',
-    title: 'Randomized Progressive Deblurring',
-    description: 'A progressive training approach for image classification models, built to improve generalization.',
-    image: 'progressive_deblurring.webp',
-    stack: ['Python', 'PyTorch'],
-    github: 'https://github.com/dkhor2003/Progressive-Resizing-With-Randomized-Progressive-Deblurring',
   },
   {
     name: 'This site',
