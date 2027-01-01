@@ -150,17 +150,16 @@ export const journeyDetails: Record<string, ComponentType> = {
       <h4>What I worked on</h4>
       <ul>
         <li>
-          Deployed infrastructure as code with Terraform, integrating Azure Functions and Service Bus for
-          event-driven, asynchronous communication between an HR tool and dependent systems, reducing response
-          times.
+          Set up Azure Functions and Service Bus with Terraform so the HR tool and its dependent systems could exchange
+          messages asynchronously, through events. That cut the response times between them.
         </li>
         <li>
-          Improved system security, reliability and observability by migrating to OIDC authentication and
-          strengthening monitoring for internal tools.
+          Switched internal tools from long-lived secrets to OIDC authentication, and added monitoring with Slack
+          alerts so issues were caught sooner.
         </li>
         <li>
-          Enhanced an AI-powered chatbot (FastAPI, React) with multi-session support and a retrieval-augmented
-          generation pipeline with GitHub integration, increasing response accuracy and usability.
+          Gave a FastAPI and React chatbot multi-session support and a retrieval-augmented generation (RAG) pipeline
+          over GitHub repositories, which made its answers more accurate.
         </li>
       </ul>
 
@@ -199,18 +198,22 @@ export const journeyDetails: Record<string, ComponentType> = {
       <h4>What I have worked on so far</h4>
       <ul>
         <li>
-          Integrated Pact contract testing into CI/CD pipelines to automate microservice compatibility validation,
-          reducing integration risk and enabling safer deployments.
+          Moved cloud-to-edge communication for 200+ field devices from tunneled HTTP to MQTT RPC (AWS IoT Core,
+          Eclipse Mosquitto), so sending a command no longer depends on a network tunnel. That included refactoring
+          30+ device endpoints into services shared by both protocols.
         </li>
         <li>
-          Migrated cloud-to-edge communication from tunnel-based HTTP request/response to an MQTT-based RPC
-          architecture (AWS IoT Core, Eclipse Mosquitto), removing the dependency on tunnel availability and
-          improving the reliability, monitorability and scalability of command delivery.
+          Added Pact contract tests to every microservice's GitLab CI/CD pipeline. A can-i-deploy check gates each
+          deploy, so incompatible API and message changes are blocked before they reach test or production.
         </li>
         <li>
-          Rearchitected the edge audio playback pipeline for reliability and performance: direct driver
-          integration and software-mixed output in place of subprocess calls, plus automatic recovery from AWS S3
-          for missing or corrupted audio files.
+          Built a containerized Go service that routes 200k+ telemetry messages a day from devices to downstream REST
+          services. It long-polls SQS, routes by MQTT topic pattern, and sends non-transient failures to a dead-letter
+          queue.
+        </li>
+        <li>
+          Added live download progress for Docker images and ML model weights to the status telemetry sent over MQTT,
+          so the frontend can show software updates on every field device in real time.
         </li>
       </ul>
 
