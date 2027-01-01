@@ -5,9 +5,8 @@ export interface Project {
   name: string
   title: string
   description: ReactNode
-  /** File in assets/projects. Without one, `headline` fills the screen. */
-  image?: string
-  headline?: { figure: string; caption: string }
+  /** File in assets/projects. */
+  image: string
   /** Names from data/skills.ts. */
   stack: string[]
   github: string
@@ -27,8 +26,8 @@ export const projects: Project[] = [
     name: 'TokenSight',
     title: 'TokenSight',
     description:
-      'A local-first CLI that turns Claude Code session logs into cost and token metrics, with a Grafana dashboard, budget alerts and desktop notifications. No data leaves your machine.',
-    headline: { figure: '1.83x', caption: 'token overcount, traced to duplicate log records and fixed' },
+      'A local-first CLI that turns Claude Code session logs into cost and token metrics, with a Grafana dashboard, budget alerts and desktop notifications. Counting each API request once fixed a 1.83x token overcount. Shown with sample data.',
+    image: 'tokensight.webp',
     stack: ['Go', 'SQLite', 'Prometheus', 'Grafana', 'Docker'],
     github: 'https://github.com/dkhor2003/tokensight',
   },

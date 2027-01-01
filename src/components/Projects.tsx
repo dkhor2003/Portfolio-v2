@@ -85,16 +85,7 @@ export default function Projects() {
               >
                 {projects.map((p, i) => (
                   <div key={p.name} aria-hidden={i !== active} className={`absolute inset-0 ${i === active ? 'animate-project' : 'invisible'}`}>
-                    {p.image ? (
-                      <img src={image(p.image)} alt={`${p.title}, screenshot`} className="h-full w-full object-contain p-2" />
-                    ) : (
-                      <div className="flex h-full flex-col items-center justify-center px-6 text-center">
-                        <span className="font-display text-[length:min(12svh,9rem)] font-bold leading-[0.85] text-accent lg:text-[length:min(22svh,11rem)]">
-                          {p.headline!.figure}
-                        </span>
-                        <span className="mt-3 max-w-xs text-sm text-muted">{p.headline!.caption}</span>
-                      </div>
-                    )}
+                    <img src={image(p.image)} alt={`${p.title}, screenshot`} className="h-full w-full object-contain p-2" />
                   </div>
                 ))}
               </div>
