@@ -264,7 +264,10 @@ dist
 
 ### Claude ###
 .claude
+.mcp.json
 
 # End of https://www.toptal.com/developers/gitignore/api/node,jetbrains+all,visualstudiocode,macos
 
 
+
+*.tsbuildinfo

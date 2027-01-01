@@ -1,32 +1,34 @@
-import { AnimatePresence, motion } from 'motion/react'
+import { useState } from 'react'
 import { Moon, Sun } from 'lucide-react'
-import { useTheme } from '@/lib/theme'
 
-/** Sun/moon switch. The icon that swaps in is the theme you are moving to. */
-export default function ThemeToggle({ className = '' }: { className?: string }) {
-  const { theme, toggle } = useTheme()
-  const next = theme === 'dark' ? 'light' : 'dark'
+/** Night is the default; index.html applies a stored choice before first paint. */
+export default function ThemeToggle() {
+  const [dark, setDark] = useState(() => document.documentElement.classList.contains('dark'))
+  const next = dark ? 'day' : 'night'
+
+  const toggle = () => {
+    const root = document.documentElement
+    root.classList.toggle('dark', !dark)
+    root.style.colorScheme = dark ? 'light' : 'dark'
+    try {
+      localStorage.setItem('theme', dark ? 'light' : 'dark')
+    } catch {
+      /* private mode: the choice just will not persist */
+    }
+    // The globe is drawn in WebGL and has to re-read its colours.
+    window.dispatchEvent(new Event('themechange'))
+    setDark(!dark)
+  }
 
   return (
     <button
       type="button"
       onClick={toggle}
-      aria-label={`Switch to ${next} mode`}
-      title={`Switch to ${next} mode`}
-      className={`hoverable relative grid h-9 w-9 place-items-center overflow-hidden rounded-full border border-line text-muted transition-colors hover:border-accent hover:text-accent ${className}`}
+      aria-label={`Switch to ${next} theme`}
+      title={`Switch to ${next} theme`}
+      className="grid h-11 w-11 place-items-center rounded-md text-muted transition-colors hover:text-accent"
     >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={theme}
-          className="absolute grid place-items-center"
-          initial={{ y: 14, opacity: 0, rotate: -35 }}
-          animate={{ y: 0, opacity: 1, rotate: 0 }}
-          exit={{ y: -14, opacity: 0, rotate: 35 }}
-          transition={{ duration: 0.28, ease: [0.22, 1, 0.36, 1] }}
-        >
-          {theme === 'dark' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-        </motion.span>
-      </AnimatePresence>
+      {dark ? <Moon className="h-[18px] w-[18px]" /> : <Sun className="h-[18px] w-[18px]" />}
     </button>
   )
 }

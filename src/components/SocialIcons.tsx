@@ -32,5 +32,5 @@ export function InstagramIcon(props: SVGProps<SVGSVGElement>) {
 export const socialLinks = [
   { name: 'LinkedIn', href: 'https://www.linkedin.com/in/dylan-khor-a9a329234/', Icon: LinkedInIcon },
   { name: 'GitHub', href: 'https://github.com/dkhor2003', Icon: GitHubIcon },
-  { name: 'Instagram', href: 'https://www.instagram.com/do3o4/', Icon: InstagramIcon },
+  { name: 'Instagram', href: 'https://www.instagram.com/__do3o4__/', Icon: InstagramIcon },
 ]
