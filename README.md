@@ -1,6 +1,6 @@
 # Portfolio v2
 
-My portfolio, built around one 3D globe that follows you down the page.
+My portfolio, built around one 3D globe theme. 
 
 **Live site:** https://dylan-khor-portfolio-v2.vercel.app
 
