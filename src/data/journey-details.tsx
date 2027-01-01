@@ -1,28 +1,9 @@
 import type { ComponentType } from 'react'
-import { stopImage } from './journey'
-import { projectImage } from './projects'
+import { image } from './images'
 // The standalone three.js page, emitted as its own file and framed below. It
 // stays a plain HTML document on purpose: it draws with the r128 global build
 // off a CDN, which does not mix with the module three this app bundles.
 import muscoToy from '../assets/misc/musco.html?url'
-
-/**
- * Food photos, picked up automatically — drop a file in assets/food and
- * reference it by file name below.
- */
-const foodUrls = import.meta.glob('../assets/food/*.{png,jpg,jpeg,webp,avif}', {
-  eager: true,
-  query: '?url',
-  import: 'default',
-}) as Record<string, string>
-
-const food: Record<string, string> = {}
-for (const [path, url] of Object.entries(foodUrls)) {
-  food[path.split('/').pop()!] = url
-}
-
-/** Photos that only an opened card shows, for warming the cache — see lib/preload. */
-export const detailImages = Object.values(food)
 
 /** Papers out of the robotics lab, newest link first, for the Ames stop. */
 const publications = [
@@ -45,8 +26,8 @@ const publications = [
 
 /** Days out with the Source Allies team, for the apprenticeship stop. */
 const sourceAlliesEvents = [
-  { file: 'sai_cross_country.webp', caption: 'Cross country — Des Moines Corporate Games' },
-  { file: 'sai_road_race.webp', caption: 'Road race 5K — bronze' },
+  { file: 'sai_cross_country.webp', caption: 'Cross country, Des Moines Corporate Games' },
+  { file: 'sai_road_race.webp', caption: 'Road race 5K, bronze' },
   { file: 'sai_ragbrai.webp', caption: 'RAGBRAI' },
 ]
 
@@ -74,36 +55,26 @@ const penangFood = [
   },
 ]
 
-/**
- * What a card opens into, keyed by stop id. Each entry is a component, so it can
- * hold anything React can render — prose, photo grids, embeds, a live widget
- * with its own state and hooks.
- *
- * A stop is only clickable when `expandable` is true in data/journey.ts; a true
- * stop with no entry here opens to an empty panel.
- *
- * The panel styles the usual tags for you (h3/h4, p, ul, a, img), so plain
- * markup already reads right — reach for classes only when you want more.
- */
+/** What a stop or chapter opens into. JourneyDetail styles the bare tags. */
 export const journeyDetails: Record<string, ComponentType> = {
-  'stop-penang': () => (
+  penang: () => (
     <>
       <h3>Growing up in Penang</h3>
-      <p>Having lived there for 16 years, I can say I am deeply connected to its culture, community, and most importantly, the <b>FOOD</b>. Always trying to recommend others to give a visit to Penang whenever they have the chance.</p>
+      <p>Having lived there for 16 years, I can say I am deeply connected to its culture, community, and most importantly, the <b>FOOD</b>. I tell everyone to visit if they get the chance.</p>
 
       <h4>The food I miss</h4>
       <div className="grid gap-5 sm:grid-cols-2">
         {penangFood.map((dish) => (
           <figure key={dish.file}>
             <img
-              src={food[dish.file]}
+              src={image(dish.file)}
               alt={dish.name}
               loading="lazy"
               decoding="async"
               className="aspect-[4/3]"
             />
             <figcaption className="mt-2.5">
-              <span className="font-mono text-[10px] uppercase tracking-[0.18em] text-accent">{dish.name}</span>
+              <span className="text-sm text-muted">{dish.name}</span>
             </figcaption>
           </figure>
         ))}
@@ -111,23 +82,23 @@ export const journeyDetails: Record<string, ComponentType> = {
     </>
   ),
 
-  'stop-ames': () => (
+  isu: () => (
     <>
       <h3>Iowa State University</h3>
-      <p>BSc in Bioinformatics (<i>Spring 2023</i>), then an MSc in Computer Science (<i>Fall 2025</i>).</p>
+      <p>BSc in Bioinformatics (Aug 2020 to May 2023), then an MSc in Computer Science (Aug 2023 to Dec 2025).</p>
 
       {/* Portrait, so it is boxed rather than run full width — at the panel's
           width it would push everything below it off the first screen. */}
       <div className="mx-auto max-w-[20rem]">
-        <img src={stopImage('graduate.webp')} alt="At my Iowa State graduation." loading="lazy" decoding="async" />
+        <img src={image('graduate.webp')} alt="At my Iowa State graduation." loading="lazy" decoding="async" />
       </div>
 
       <h4>Graduate Research and Teaching Assistant</h4>
       <p>Courses I taught:</p>
       <ul>
-        <li>COMS 1270 — Introduction to Python Programming</li>
-        <li>COMS 3110 — Introduction to the Design and Analysis of Algorithms</li>
-        <li>COMS 5740 — Introduction to Machine Learning</li>
+        <li>COMS 1270: Introduction to Python Programming</li>
+        <li>COMS 3110: Introduction to the Design and Analysis of Algorithms</li>
+        <li>COMS 5740: Introduction to Machine Learning</li>
       </ul>
       <p>Awarded the Teaching Excellence Award in Fall 2024.</p>
 
@@ -144,7 +115,7 @@ export const journeyDetails: Record<string, ComponentType> = {
             <a href={paper.href} target="_blank" rel="noopener noreferrer">
               {paper.title}
             </a>
-            <span className="text-dim"> — {paper.venue}</span>
+            <span className="text-muted">, {paper.venue}</span>
           </li>
         ))}
       </ul>
@@ -157,20 +128,20 @@ export const journeyDetails: Record<string, ComponentType> = {
     </>
   ),
 
-  'stop-source-allies': () => (
+  'source-allies': () => (
     <>
       <h3>Source Allies</h3>
       <p>I joined as a Software Engineer Apprentice, alongside six other apprentices.</p>
 
       <img
-        src={stopImage('sai_apprentice.webp')}
+        src={image('sai_apprentice.webp')}
         alt="The Source Allies apprentice cohort."
         loading="lazy"
         decoding="async"
       />
 
       <p>
-        Coming into tech from outside it, I was overwhelmed at first by how much there was to pick up — technical
+        Coming into tech from outside it, I was overwhelmed at first by how much there was to pick up: technical
         skills, industry knowledge and software development practice all at once. Over the apprenticeship I got to
         work across infrastructure as code and cloud services, event-driven architecture, authentication and
         observability, and full-stack AI, all in a consulting environment.
@@ -195,20 +166,20 @@ export const journeyDetails: Record<string, ComponentType> = {
 
       <h4>And it was eventful</h4>
       <p>
-        There was always something on — plenty of internal events, and the Des Moines Corporate Games, where I ran
+        There was always something on: plenty of internal events, and the Des Moines Corporate Games, where I ran
         cross country and the road race 5K on the Source Allies team. I came away from the 5K with a bronze medal.
       </p>
       <div className="grid gap-4 sm:grid-cols-3">
         {sourceAlliesEvents.map((event) => (
           <figure key={event.file}>
             <img
-              src={stopImage(event.file)}
+              src={image(event.file)}
               alt={event.caption}
               loading="lazy"
               decoding="async"
               className="aspect-[4/3]"
             />
-            <figcaption className="mt-2 font-mono text-[10px] uppercase tracking-[0.16em] text-dim">
+            <figcaption className="mt-2 text-sm text-muted">
               {event.caption}
             </figcaption>
           </figure>
@@ -217,11 +188,11 @@ export const journeyDetails: Record<string, ComponentType> = {
     </>
   ),
 
-  'stop-musco': () => (
+  musco: () => (
     <>
-      <h3>Musco Lighting — Emerging Tech</h3>
+      <h3>Musco Lighting, Emerging Tech</h3>
       <p>
-        I joined the Emerging Tech team as a Software Developer, working on Umpire Assist — an AI-powered
+        I joined the Emerging Tech team as a Software Developer, working on Umpire Assist, an AI-powered
         technology that helps umpires call balls and strikes for youth baseball and softball.
       </p>
 
@@ -237,63 +208,48 @@ export const journeyDetails: Record<string, ComponentType> = {
           improving the reliability, monitorability and scalability of command delivery.
         </li>
         <li>
-          Rearchitected the edge audio playback pipeline for reliability and performance — direct driver
+          Rearchitected the edge audio playback pipeline for reliability and performance: direct driver
           integration and software-mixed output in place of subprocess calls, plus automatic recovery from AWS S3
           for missing or corrupted audio files.
         </li>
       </ul>
 
-      <h4>ScoreCast — internal hackathon</h4>
+      <h4>ScoreCast, an internal hackathon</h4>
       <p>
-        The goal was to build  a flexible scoreboard system: many sports, cloud-connected devices, ads and video, and custom
+        The goal was to build a flexible scoreboard system: many sports, cloud-connected devices, ads and video, and custom
         overlays. My team built ScoreCast, a display page that shows the scoreboard and a control page that drives
         it live from any device.
       </p>
       <img
-        src={projectImage('scorecast.webp')}
+        src={image('scorecast.webp')}
         alt="The ScoreCast scoreboard."
         loading="lazy"
         decoding="async"
       />
       <p>
-        Built with JavaScript, React and Tailwind CSS, on a Supabase Postgres database — its built-in websockets
+        Built with JavaScript, React and Tailwind CSS, on a Supabase Postgres database. Its built-in websockets
         push every change from the control page to the display page as it happens.
       </p>
 
       <h4>On the side</h4>
       <p>
         A small three.js page: the word MUSCO sits on the ground, and clicking any letter blows the whole thing off
-        the screen. Drag to orbit, scroll to zoom — feel free to try it out.
+        the screen. Drag to orbit, scroll to zoom. Feel free to try it out.
       </p>
       {/* Sandboxed to scripts only: the toy needs none of this page, and this
           page should not be reachable from it. */}
       <iframe
         src={muscoToy}
-        title="MUSCO — a three.js toy"
+        title="MUSCO, a three.js toy"
         loading="lazy"
         sandbox="allow-scripts"
-        className="block h-[min(65svh,30rem)] w-full rounded-2xl border border-line bg-ink"
+        className="block h-[min(65svh,30rem)] w-full rounded-md border border-line bg-ink"
       />
-      <p className="!mt-3 font-mono text-[10px] uppercase tracking-[0.18em] text-dim">
+      <p className="!mt-3">
         <a href={muscoToy} target="_blank" rel="noopener noreferrer">
           Open full screen ↗
         </a>
       </p>
     </>
   ),
-
-  // Template — anything goes in here. For photos out of assets/about, import
-  // `stopImage` from './journey' and call it with the file name.
-  //
-  // 'stop-id': () => (
-  //   <>
-  //     <h3>A heading</h3>
-  //     <p>Some prose.</p>
-  //     <div className="grid gap-4 sm:grid-cols-2">
-  //       <img src={stopImage('photo.png')} alt="" />
-  //       <img src={stopImage('other.png')} alt="" />
-  //     </div>
-  //     <iframe title="A demo" src="..." className="aspect-video w-full rounded-2xl border border-line" />
-  //   </>
-  // ),
 }

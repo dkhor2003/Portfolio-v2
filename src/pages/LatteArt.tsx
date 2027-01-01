@@ -1,30 +1,87 @@
-import { Link } from 'react-router-dom';
-import InteractiveBentoGallery from '@/components/ui/interactive-bento-gallery';
-import { latteArt } from '../data/latte';
+import { useRef, useState, type KeyboardEvent } from 'react'
+import { ArrowLeft, ArrowRight, X } from 'lucide-react'
+import Footer from '../components/Footer'
+import { pours } from '../data/latte'
 
-// The loading curtain is global now — see useRouteCurtain in App.
+/** Cycled. Each run fills whole rows at two, three and four columns, so the mosaic has no holes. */
+const SPANS = [
+  'row-span-5',
+  'row-span-5',
+  'row-span-5 max-sm:col-span-2 md:col-span-2',
+  'row-span-4 col-span-2',
+  'row-span-4',
+  'row-span-4 sm:max-md:col-span-2',
+]
+
+const control = 'grid h-11 w-11 place-items-center rounded-md border border-line bg-card transition-colors hover:border-accent hover:text-accent'
+
 export default function LatteArt() {
+  const viewer = useRef<HTMLDialogElement>(null)
+  const [at, setAt] = useState(0)
+
+  const open = (i: number) => {
+    setAt(i)
+    viewer.current!.showModal()
+  }
+  const step = (by: number) => setAt((i) => (i + by + pours.length) % pours.length)
+  const onKeyDown = ({ key }: KeyboardEvent) => {
+    if (key === 'ArrowLeft') step(-1)
+    if (key === 'ArrowRight') step(1)
+  }
+
   return (
     <>
-      <header className="pt-24 pb-12 px-6 md:px-20 max-w-3xl mx-auto text-center animate-fadeUp">
-        <div className="font-mono text-xs text-latte uppercase tracking-widest mb-3.5">Side hustle</div>
-        <h1 className="font-display font-semibold text-3xl md:text-5xl leading-tight">My Latte Art Gallery</h1>
-        <p className="text-[15px] text-muted mt-4 max-w-lg mx-auto">
-          A home barista who started learning to pour latte art since January 2026 through online tutorial videos. Any advice, suggestions, or criticisms are welcomed.
+      <div className="mx-auto max-w-5xl px-4 pb-20 pt-14 sm:px-8">
+        <h1 className="section-title">Latte art</h1>
+        <p className="mt-4 max-w-prose leading-relaxed text-muted">
+          I started pouring at home in January 2026, learning from videos. Tips and criticism are welcome.
         </p>
-        <Link to="/" className="hoverable inline-block mt-6 text-sm font-mono text-muted">← back to portfolio</Link>
-      </header>
 
-      {/* The header above already names the page, so the gallery's own title and
-          description are left off. */}
-      <section className="pb-20 animate-fadeUp">
-        <InteractiveBentoGallery mediaItems={latteArt} />
-      </section>
+        <ul className="mt-10 grid auto-rows-[60px] grid-cols-2 gap-3 [grid-auto-flow:dense] sm:grid-cols-3 md:grid-cols-4">
+          {pours.map((url, i) => (
+            <li key={url} className={SPANS[i % SPANS.length]}>
+              <button
+                type="button"
+                onClick={() => open(i)}
+                aria-label={`Open pour ${i + 1} of ${pours.length}`}
+                className="group h-full w-full overflow-hidden rounded-md bg-line"
+              >
+                <img
+                  src={url}
+                  alt=""
+                  loading="lazy"
+                  className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-105"
+                />
+              </button>
+            </li>
+          ))}
+        </ul>
+      </div>
+      <Footer />
 
-      <footer className="px-6 md:px-20 py-10 flex justify-between items-center text-dim text-xs border-t border-line max-w-6xl mx-auto">
-        <span>© 2026 Dylan Khor</span>
-        <Link to="/" className="text-dim font-mono">← portfolio</Link>
-      </footer>
+      <dialog
+        ref={viewer}
+        aria-label="Latte art photo"
+        onKeyDown={onKeyDown}
+        onClick={(event) => event.target === viewer.current && viewer.current.close()}
+        className="m-auto bg-transparent p-0 text-fg backdrop:bg-ink/95"
+      >
+        <img src={pours[at]} alt={`Latte art, pour ${at + 1}`} className="max-h-[calc(100svh-7rem)] max-w-[calc(100vw-2rem)] rounded-md object-contain" />
+        <div className="mt-3 flex items-center justify-center gap-3">
+          <button type="button" onClick={() => step(-1)} aria-label="Previous photo" className={control}>
+            <ArrowLeft className="h-5 w-5" />
+          </button>
+          <span aria-live="polite" className="min-w-16 text-center text-sm tabular-nums">
+            {at + 1} of {pours.length}
+          </span>
+          <button type="button" onClick={() => step(1)} aria-label="Next photo" className={control}>
+            <ArrowRight className="h-5 w-5" />
+          </button>
+          <button type="button" onClick={() => viewer.current!.close()} aria-label="Close photo" className={control}>
+            <X className="h-5 w-5" />
+          </button>
+        </div>
+      </dialog>
     </>
-  );
+  )
 }
